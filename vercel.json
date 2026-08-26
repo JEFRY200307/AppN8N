@@ -1,0 +1,10 @@
+{
+  "functions": {
+    "src/app/api/ssm/analisis-individual/route.ts": {
+      "maxDuration": 300
+    },
+    "src/app/api/ssm/sintesis-colectiva/route.ts": {
+      "maxDuration": 300
+    }
+  }
+}

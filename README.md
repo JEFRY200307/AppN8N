@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# App SSM × n8n
 
-## Getting Started
+Interfaz web para análisis **Soft Systems Methodology (Mundo 2 / SCDM problemático)** conectada al workflow n8n en la nube.
 
-First, run the development server:
+## Stack
+
+- Next.js 15 + TypeScript + Tailwind CSS v4 + shadcn/ui
+- Despliegue: Vercel (Pro recomendado — ver ADR-0005)
+
+## Inicio rápido
 
 ```bash
+npm install
+cp .env.example .env.local
+# Editar SSM_WEBHOOK_URL si cambia
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrir [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Documentación
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Recurso | Descripción |
+|---------|-------------|
+| [docs/README.md](./docs/README.md) | Índice general |
+| [docs/specs/](./docs/specs/) | Historias de usuario |
+| [docs/adr/](./docs/adr/) | Decisiones de arquitectura |
 
-## Learn More
+## Webhook n8n
 
-To learn more about Next.js, take a look at the following resources:
+- **Producción:** `https://jeffersonflores.app.n8n.cloud/webhook/ssm-analysis`
+- Workflow debe estar **activado** en n8n Cloud
+- Credenciales OpenAI (6 nodos GPT) y SerpAPI configuradas manualmente
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## API local
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+# Fase 1 — envía stakeholders desde la app (ya no hardcodeados en n8n)
+POST /api/ssm/analisis-individual
+{ "case_context": "...", "stakeholders": ["ID | Rol | Dominante"] }
 
-## Deploy on Vercel
+# Fase 2 — después de fase 1
+POST /api/ssm/sintesis-colectiva
+{ "case_context": "...", "fase1_result": { ...respuesta fase 1... } }
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Variables en `.env.local`: `SSM_WEBHOOK_FASE1_URL`, `SSM_WEBHOOK_FASE2_URL`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Tipos
+
+Contrato compartido en [`src/types/ssm.ts`](./src/types/ssm.ts).
+
+## Browser support
+
+This project's Baseline target is **Baseline 2024**.
